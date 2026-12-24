@@ -1,0 +1,29 @@
+{
+  "name": "mcp-gateway",
+  "version": "1.1.0",
+  "description": "Zero-dependency MCP gateway for HTTP, REST, stdio and app connectors",
+  "type": "module",
+  "main": "./src/hub.mjs",
+  "bin": {
+    "mcp-gateway": "./bin/mcp-gateway.mjs"
+  },
+  "scripts": {
+    "start": "node ./bin/mcp-gateway.mjs",
+    "start:http": "node ./bin/mcp-gateway.mjs --http",
+    "test": "node --test"
+  },
+  "keywords": [
+    "mcp",
+    "gateway",
+    "stdio",
+    "oauth",
+    "rest",
+    "sse",
+    "codex"
+  ],
+  "author": "Shermanxwz",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12"
+  }
+}

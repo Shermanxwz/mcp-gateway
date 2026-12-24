@@ -1,0 +1,1 @@
+{"upstreams":[{"id":"demo","type":"mcp-stdio","command":"node","args":["examples/local.mjs"]}]}

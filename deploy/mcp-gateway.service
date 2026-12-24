@@ -1,0 +1,22 @@
+[Unit]
+Description=mcp-gateway Unified MCP Hub (OAuth 2.0 Protected Resource)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mcp-gateway
+NoNewPrivileges=true
+UMask=0077
+WorkingDirectory=/opt/mcp-gateway
+Environment="MCP_GATEWAY_HOST=127.0.0.1"
+Environment="MCP_GATEWAY_PORT=18769"
+Environment="MCP_GATEWAY_OAUTH_CONFIG=/etc/mcp-gateway/oauth.json"
+Environment="MCP_GATEWAY_UPSTREAMS_CONFIG=/etc/mcp-gateway/upstreams.json"
+Environment="MCP_GATEWAY_PUBLIC_BASE_URL=https://mcp.example.com/mcp-gateway"
+ExecStart=/usr/bin/node /opt/mcp-gateway/bin/mcp-gateway.mjs --http --host 127.0.0.1 --port 18769 --oauth-config /etc/mcp-gateway/oauth.json --upstreams-config /etc/mcp-gateway/upstreams.json
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
